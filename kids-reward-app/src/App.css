@@ -14,9 +14,11 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 20px;
-  height: 52px;
+  padding-top: env(safe-area-inset-top);
+  height: calc(52px + env(safe-area-inset-top));
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(0,0,0,0.08);
   position: fixed;
   top: 0;
@@ -89,7 +91,7 @@
   50% { transform: scale(1.1); }
 }
 
-/* Offset for fixed navbar */
+/* Offset for fixed navbar (accounts for notch/Dynamic Island) */
 .kid-view, .parent-view {
-  padding-top: 52px;
+  padding-top: calc(52px + env(safe-area-inset-top));
 }
