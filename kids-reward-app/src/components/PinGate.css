@@ -1,0 +1,121 @@
+.pin-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.pin-modal {
+  background: white;
+  border-radius: 24px;
+  padding: 36px 32px;
+  max-width: 360px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.pin-modal.shake {
+  animation: shake 0.4s ease;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+.pin-icon { font-size: 3rem; }
+.pin-modal h2 {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #2c3e50;
+  margin: 0;
+}
+.pin-modal p {
+  color: #888;
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 0;
+}
+
+.pin-modal form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.pin-input {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.3rem;
+  text-align: center;
+  border: 3px solid #eee;
+  border-radius: 14px;
+  font-family: inherit;
+  letter-spacing: 0.3em;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+.pin-input:focus { outline: none; border-color: #6C63FF; }
+
+.pin-error-msg {
+  color: #E74C3C;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pin-hint {
+  font-size: 0.78rem;
+  color: #bbb;
+}
+
+.pin-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+.pin-cancel {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #888;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pin-cancel:hover { border-color: #aaa; }
+.pin-enter {
+  flex: 2;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: white;
+  background: #2c3e50;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pin-enter:hover { background: #34495e; transform: scale(1.02); }
